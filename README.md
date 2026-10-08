@@ -165,9 +165,5 @@ Built for the **Saint Vincent de Paul Society (SSVP)**, Lagos, Nigeria - a Catho
 ## 👨‍💻 Developer
 
 **Samuel Aberenika**  
-Computer Science (Cybersecurity) - University of Plymouth  
-[LinkedIn](https://linkedin.com/in/samuelaberenika) · [GitHub](https://github.com/samuelaberenika) · samuel.aberenika07@gmail.com
-
----
-
-*Built with real user research. Designed for real impact.*
+BSc Computer Science - University of Plymouth  
+[LinkedIn](https://linkedin.com/in/samuelaberenika) · [GitHub](https://github.com/samuelaberenika)
