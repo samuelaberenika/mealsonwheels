@@ -17,7 +17,7 @@
 > [!NOTE]
 > This is a demo. The people in it are made up, and the data is stored in your browser unless the API is running. Please don't enter real details.
 >
-> The hosted demo runs with browser storage. The API and PostgreSQL path in this repository is fully built and tested; run it with Docker or the two commands below, and the app uses it automatically when `/api/health` answers.
+> The hosted demo uses browser storage. The API and PostgreSQL path in this repository is fully built and tested: run it with Docker or the two commands below and point the app at it if you want the database version.
 
 ## Why it exists
 
