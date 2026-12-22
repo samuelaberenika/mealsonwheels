@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --background: #fffdf8; --card: #ffffff; --muted: #f4eddc; --border: #e0d5bd; --input: #93876b;
+  --foreground: #14301f; --muted-foreground: #53634f;
+  --primary: #b92c17; --primary-foreground: #ffffff;
+  --good: #17643b; --good-soft: #d5ecd8; --wait: #7c4a00; --wait-soft: #ffe9b3; --bad: #a62412; --bad-soft: #fbdcd3;
+}
+.dark {
+  color-scheme: dark;
+  --background: #0f2117; --card: #182e21; --muted: #213b2b; --border: #345140; --input: #7d9683;
+  --foreground: #f8f1df; --muted-foreground: #b3c2b0;
+  --primary: #ffc533; --primary-foreground: #14301f;
+  --good: #8fdca5; --good-soft: #1c4b30; --wait: #ffd36b; --wait-soft: #4a3a10; --bad: #ffa28c; --bad-soft: #57251a;
+}
+@theme inline {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --color-plantain: #ffc533; --color-tomato: #b92c17; --color-leaf: #17512f; --color-ink: #14301f; --color-rice: #fffaf0; --color-palm: #f08a3c;
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted); --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted); --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--bad); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--foreground);
+  --color-good: var(--good); --color-good-soft: var(--good-soft); --color-wait: var(--wait); --color-wait-soft: var(--wait-soft); --color-bad: var(--bad); --color-bad-soft: var(--bad-soft);
+  --radius-md: 10px; --radius-lg: 14px; --radius-xl: 22px;
+}
+@layer base {
+  * { border-color: var(--border); }
+  html { -webkit-font-smoothing: antialiased; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); line-height: 1.55; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
+  h3 { letter-spacing: -0.01em; line-height: 1.2; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+}
+@utility wrap { width: 100%; padding-inline: clamp(1.25rem, 4vw, 5rem); }
+@utility press { transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms, border-color 150ms, filter 150ms; &:active { transform: scale(0.97); } }
+@utility field { width: 100%; min-height: 48px; border-radius: 10px; border: 1px solid var(--input); background: var(--card); padding: 10px 14px; font-size: 1rem; }
+
+/* The plate arrives the way the meals do: it rolls in. */
+.roll { animation: roll 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes roll { from { transform: translateX(70vw) rotate(300deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

@@ -1,18 +1,22 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/(index|404)(\\.html)?", "destination": "/" },
+    { "source": "/login(\\.html)?", "destination": "/sign-in" },
+    { "source": "/register-beneficiary(\\.html)?", "destination": "/register" },
+    { "source": "/admin-dashboard(\\.html)?", "destination": "/dashboard" }
+  ],
+  "rewrites": [{ "source": "/((?!assets/|.*\\.).*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-XSS-Protection", "value": "1; mode=block" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     }
-  ],
-  "rewrites": [
-    { "source": "/", "destination": "/index.html" }
   ]
 }
