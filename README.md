@@ -1,169 +1,79 @@
-# 🍽️ MealsOnWheels - Beneficiary Registration System
+<p align="center"><img src="public/logo.svg" width="112" alt="MealsOnWheels logo: a steaming bowl on wheels"></p>
 
-> A full-stack web registration platform built for the **Saint Vincent de Paul Society (SSVP)** in Lagos, Nigeria - designed to manage beneficiary sign-ups, meal allocation, partner onboarding, and approval workflows from end to end.
+<h1 align="center">MealsOnWheels</h1>
 
----
+<p align="center">
+  <strong>A hot meal, brought to the door.</strong><br>
+  A registration system for a meal programme in Lagos, designed for the Saint Vincent de Paul Society.
+</p>
 
-## 📌 Overview
+<p align="center"><a href="https://mealsonwheels.vercel.app"><strong>Open the demo</strong></a></p>
 
-Nigeria's economic challenges have left millions unable to access adequate nutrition. In Lagos State alone - with a population exceeding 25 million - an estimated 1 in 5 residents lack daily access to a nutritious meal. The MealsOnWheels programme directly addresses this by connecting vulnerable individuals (orphans, the elderly, the sick, the unemployed) with cooked meals and raw food ingredients through a structured, volunteer-led process.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.png">
+  <img src="docs/screenshots/home.png" alt="Home page with a plate of jollof rice">
+</picture>
 
-This system was commissioned to **replace a manual, paper-based workflow** with a secure, user-friendly digital registration platform - reducing administrative overhead and ensuring only verified beneficiaries receive assistance.
+> [!NOTE]
+> This is a demo. The people in it are made up, and everything you enter stays in your own browser. Please don't enter real details.
 
----
+## Why it exists
 
-## 🎯 Problem Statement
+The society registered people on paper. That made it hard to see who was waiting, who had decided what, and why. This project turns the paper form into a clear path from first visit to first meal.
 
-The SSVP previously handled beneficiary registration entirely on paper. This created:
-- **No audit trail** for approvals or rejections
-- **Data inconsistency** across different society members' records
-- **No structured workflow** for review, approval, and confirmation stages
-- **Delayed onboarding** for time-sensitive food assistance
+## What it does
 
----
-
-## ✅ Solution
-
-A multi-page web application that digitises the full beneficiary lifecycle:
-
-| Stage | Feature |
+| | |
 |---|---|
-| **Registration** | Online form capturing beneficiary details, needs, and eligibility criteria |
-| **Review** | Society members can view and assess pending applications |
-| **Approval** | President/Secretary confirm or reject based on criteria |
-| **Confirmation** | Beneficiary notified with meal type, start date, and duration |
-| **Partner Onboarding** | Separate registration flows for food vendors, grocery stores, and logistics partners |
+| <img src="docs/screenshots/register.png" width="460" alt="Registration form"> | **Register someone.** Four short steps cover the person, their need, the food that fits and a final check. |
+| <img src="docs/screenshots/dashboard.png" width="460" alt="Review dashboard"> | **Review applications.** Admins search, filter, approve or turn down. Turning someone down needs a reason. |
+| <img src="docs/screenshots/track.png" width="460" alt="Tracking page"> | **Track with a code.** The person follows progress without an account. The page shows only a first name, the status and the food plan. |
 
----
+Try the tracker with `MOW-7K4P2X`, `MOW-Q9R3TM` or `MOW-D2V5YA`.
 
-## 🔍 Research & Design Process
+<details>
+<summary><strong>More screens</strong></summary>
+<br>
+<img src="docs/screenshots/food.png" width="70%" alt="Food options"> <img src="docs/screenshots/mobile.png" width="26%" alt="Home page on a phone">
+</details>
 
-Before writing a line of code, I conducted structured user research to ground the system in real operational needs:
+## Who can do what
 
-- **User interviews** with SSVP members to map existing workflows and identify friction points
-- **Task observation** sessions to understand how forms were currently being filled and reviewed
-- **Document analysis** of the existing paper registration forms and approval records
-
-This research directly shaped the data model, form fields, and the 3-stage approval flow.
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
+| Role | Can do |
 |---|---|
-| **Frontend** | HTML5, CSS3, JavaScript (Vanilla) |
-| **Backend / Database** | Python, SQLite |
-| **Pages** | Homepage, Login, Sign Up, Donor Portal, Vendor Portal, Logistics Portal |
+| Anyone | Track an application with its code |
+| Member | Register people and follow their own applications |
+| Admin | See everything, review applications and partners |
 
-### Repository Structure
-
-```
-mealsonwheels/
-├── HTML/               # Page templates
-├── CSS/                # Stylesheets per page
-├── JS/                 # Client-side logic
-├── PY/                 # Python scripts
-├── HomePage.html       # Landing page
-├── Login.html          # Authentication
-├── Signup.html         # New user registration
-├── donor.html          # Donor/sponsor portal
-├── vendor.html         # Food vendor registration
-├── logistics.html      # Logistics partner portal
-├── make_db.py          # Database initialisation script
-└── test.py             # Test suite
-```
-
----
-
-## 👥 User Roles
-
-```
-┌─────────────────────────────────────────────┐
-│              MealsOnWheels System            │
-├──────────────┬──────────────┬────────────────┤
-│  Society     │  Beneficiary │  Partners      │
-│  Member      │              │                │
-│  (Sponsor)   │              │  • Food Vendor │
-│              │              │  • Grocery     │
-│  Registers   │  Receives    │  • Logistics   │
-│  beneficiary │  meals       │                │
-└──────────────┴──────────────┴────────────────┘
-```
-
-**Three meal categories are supported:**
-- 🍳 **Cooked Food** - for those unable to cook (once/twice daily, up to 2 months)
-- 🥦 **Raw Ingredients** - for those who can cook but lack supplies (weekly/bi-weekly)
-- 🤝 **Combined** - for special cases such as pregnancy or specific dietary needs
-
----
-
-## 🔒 Security & Compatibility Considerations
-
-- Form inputs validated client-side and server-side to prevent malformed data
-- SQLite database kept local - no external data transmission
-- Platform compatibility tested across major browsers
-- Beneficiary data handled with confidentiality in line with SSVP privacy guidelines
-
----
-
-## 🚧 Known Limitations & Future Improvements
-
-| Limitation | Planned Improvement |
-|---|---|
-| SQLite doesn't scale beyond ~10 concurrent users | Migrate to PostgreSQL for production |
-| No authentication system beyond login page | Implement JWT-based auth with role separation |
-| No email notification on approval | Add SMTP integration for automated confirmations |
-| No admin dashboard | Build a management panel with filter/search |
-
----
-
-## 📸 Screenshots
-
-> *Screenshots to be added - run locally to view the full UI.*
-
----
-
-## ⚙️ Running Locally
+## Run it
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/samuelaberenika/mealsonwheels.git
 cd mealsonwheels
-
-# 2. Initialise the database
-python3 make_db.py
-
-# 3. Open the homepage in your browser
-open HomePage.html
+npm install
+npm run dev
 ```
 
-> **Note:** Python 3 and SQLite are required. No additional dependencies needed.
+`npm test` checks registering, reviewing and tracking.
 
----
+## Adding a real database
 
-## 🧪 Running Tests
+Every read and write goes through the `Repository` interface in `src/lib/repository.ts`. The demo version uses browser storage. To go live, write a version that calls an API and change the last line of that file.
 
-```bash
-python3 test.py
-```
+Before real people's details go in, it also needs:
 
----
+- real sign-in, with roles checked on the server
+- limits on how often codes can be guessed
+- a privacy notice, consent and a rule for deleting old records
 
-## 📄 Documentation
+## Built with
 
-Full service documentation covering beneficiary eligibility criteria, meal categories, enrolment procedures, and partner requirements is available in the `/docs` folder.
+React, TypeScript, Vite, Tailwind CSS, [shadcn/ui](https://ui.shadcn.com) and [Hugeicons](https://hugeicons.com). Fonts are Bricolage Grotesque and Figtree, both under the Open Font License.
 
----
+## Picture credits
 
-## 🤝 Client
+- [Jollof rice](https://commons.wikimedia.org/w/index.php?curid=144798031) by Kambai Akau and [egusi soup](https://commons.wikimedia.org/w/index.php?curid=187319822) by Fatimah Bello, both CC0
+- [Peppers](https://commons.wikimedia.org/wiki/File:Ata_rodo_(Pepper).jpg) by Similitude01 and [market](https://commons.wikimedia.org/wiki/File:PEPPER_AND_TOMATOES_MARKET.jpg) by Obihoja, both [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), resized and converted to WebP
+- People from [Humaaans](https://www.humaaans.com) by Pablo Stanley, CC0
 
-Built for the **Saint Vincent de Paul Society (SSVP)**, Lagos, Nigeria - a Catholic charitable organisation operating globally to provide direct person-to-person service to individuals in need.
-
----
-
-## 👨‍💻 Developer
-
-**Samuel Aberenika**  
-BSc Computer Science - University of Plymouth  
-[LinkedIn](https://linkedin.com/in/samuelaberenika) · [GitHub](https://github.com/samuelaberenika)
+Built by [Samuel Aberenika](https://github.com/samuelaberenika), University of Plymouth.
