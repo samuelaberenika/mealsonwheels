@@ -4,6 +4,7 @@ import { Link, NavLink } from "react-router"
 import { Icon } from "@/components/icon"
 import { LogoMark } from "@/components/logo"
 import { Button } from "@/components/ui/button"
+import { apiMode } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 
@@ -23,6 +24,7 @@ export function SiteHeader() {
   const { member, signOut } = useSession()
   return (
     <header className="sticky top-0 z-40 border-b bg-background">
+      {apiMode && <p className="bg-plantain px-5 py-1.5 text-center text-sm font-semibold text-ink">Running on the database (API). Use Reset demo data to put the samples back.</p>}
       <div className="wrap flex flex-wrap items-center gap-x-3 md:flex-nowrap">
         <Link to="/" className="flex h-18 items-center gap-3 font-display text-xl font-bold tracking-tight sm:text-2xl"><LogoMark />MealsOnWheels</Link>
         <nav aria-label="Main" className="order-last -mx-3 flex w-[calc(100%+1.5rem)] pb-2 md:order-none md:mx-0 md:ml-auto md:w-auto md:pb-0">

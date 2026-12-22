@@ -1,11 +1,7 @@
 import { SEED } from "./seed"
 import type { Beneficiary, Draft, Partner, Status } from "./types"
+import { apiRepository } from "./api"
 
-/**
- * Everything the app does with data goes through this interface.
- * To use a real database, write another version of it that calls an API,
- * then change the last line of this file.
- */
 export interface Repository {
   beneficiaries(): Promise<Beneficiary[]>
   register(draft: Draft, memberId: string): Promise<Beneficiary>
@@ -16,8 +12,9 @@ export interface Repository {
   reset(): Promise<void>
 }
 
-type Data = typeof SEED
-const KEY = "mow_v2"
+/** The app talks to the Python API. The browser-storage version stays for tests and offline use. */
+export const repository: Repository = apiRepository
+
 const LETTERS = "ABCDEFGHJKMNPQRTUVWXYZ2346789" // no 0/O, 1/I/L or 5/S mix-ups in new codes
 
 export function makeCode(): string {
@@ -27,6 +24,9 @@ export function makeCode(): string {
 
 /** Accept codes typed with spaces, in lower case or without the dash. */
 export const tidyCode = (input: string) => "MOW-" + input.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^MOW/, "")
+
+type Data = typeof SEED
+const KEY = "mow_v2"
 
 export function browserRepository(storage: Pick<Storage, "getItem" | "setItem" | "removeItem">): Repository {
   const read = (): Data => {
@@ -72,5 +72,3 @@ export function browserRepository(storage: Pick<Storage, "getItem" | "setItem" |
     reset: async () => storage.removeItem(KEY),
   }
 }
-
-export const repository: Repository = browserRepository(globalThis.localStorage)

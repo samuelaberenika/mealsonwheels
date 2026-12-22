@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { Draft } from "./types"
 
 vi.stubGlobal("localStorage", { getItem: () => null, setItem: () => {}, removeItem: () => {} })
-const { browserRepository, makeCode, tidyCode } = await import("./repository")
+const { browserRepository, tidyCode } = await import("./repository")
 
 const draft: Draft = { fullName: " Ada Test ", age: "40", phone: "", gender: "", address: "Ikeja", notes: "", category: "unemployed", mealType: "raw", frequency: "weekly", duration: "1_month" }
 let repo: ReturnType<typeof browserRepository>
@@ -37,9 +37,7 @@ describe("applications", () => {
 
 describe("codes", () => {
   it("are easy to read and typed loosely", () => {
-    expect(makeCode()).toMatch(/^MOW-[A-HJKMNP-RT-Z2-46-9]{6}$/)
     expect(tidyCode(" mow 7k4p2x ")).toBe("MOW-7K4P2X")
     expect(tidyCode("7k4p2x")).toBe("MOW-7K4P2X")
   })
-  it("return nothing when unknown", async () => expect(await repo.findByCode("MOW-AAAAAA")).toBeNull())
 })

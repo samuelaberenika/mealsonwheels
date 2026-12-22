@@ -46,9 +46,9 @@ export default function Dashboard() {
 
   const load = useCallback(async () => { setAll(await repository.beneficiaries()); setPartners(await repository.partners()) }, [])
   useEffect(() => { void load() }, [load])
-  const run = async (action: Promise<void>) => { try { await action; setError(""); await load() } catch { setError("That change couldn't be saved. Check that your browser allows storage.") } }
+  const run = async (action: Promise<void>) => { try { await action; setError(""); await load() } catch { setError("That change couldn't be saved. Check your connection and try again.") } }
 
-  if (!all) return <div className="wrap min-h-dvh py-16" aria-busy="true" />
+  if (!all) return <div className="wrap py-24 text-center text-lg text-muted-foreground" aria-busy="true">Loading applications…</div>
   const mine = admin ? all : all.filter((b) => b.registeredBy === member!.id)
   const q = query.trim().toLowerCase()
   const shown = mine.filter((b) => (filter === "all" || b.status === filter) && `${b.fullName} ${b.code} ${b.address}`.toLowerCase().includes(q))
@@ -104,7 +104,7 @@ export default function Dashboard() {
           ))}
         </ul>
       </section>}
-      <Button variant="ghost" className="mt-12" onClick={() => { setOpenId(null); void run(repository.reset()) }}>Reset demo data</Button>
+      {admin && <Button variant="ghost" className="mt-12" onClick={() => { setOpenId(null); void run(repository.reset()) }}>Reset demo data</Button>}
     </div>
   )
 }
